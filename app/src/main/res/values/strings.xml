@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Apple Note</string>
+    <string name="app_description">Notes Lite is a premium, secure, and modern journal application that allows you to easily backup and restore your notes using Google Drive encryption.</string>
 </resources>

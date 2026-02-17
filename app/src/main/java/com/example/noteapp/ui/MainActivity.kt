@@ -1,25 +1,27 @@
 package com.example.noteapp.ui
 
-
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.example.noteapp.R
 import com.example.noteapp.data.Note
 import com.example.noteapp.repository.NoteRepository
+import java.text.SimpleDateFormat
+import java.util.*
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var repository: NoteRepository
     private lateinit var adapter: NotesAdapter
     private lateinit var recyclerView: RecyclerView
-    private lateinit var fabAdd: FloatingActionButton
+    private lateinit var fabAdd: View
     private lateinit var tvEmptyState: View
+    private lateinit var tvDate: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,6 +31,7 @@ class MainActivity : AppCompatActivity() {
 
         setupViews()
         loadNotes()
+        updateDate()
     }
 
     override fun onResume() {
@@ -40,6 +43,7 @@ class MainActivity : AppCompatActivity() {
         recyclerView = findViewById(R.id.recyclerView)
         fabAdd = findViewById(R.id.fabAdd)
         tvEmptyState = findViewById(R.id.tvEmptyState)
+        tvDate = findViewById(R.id.tvDate)
 
         adapter = NotesAdapter(
             notes = emptyList(),
@@ -63,6 +67,11 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnSettings).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
+    }
+
+    private fun updateDate() {
+        val sdf = SimpleDateFormat("EEEE, d MMMM", Locale.getDefault())
+        tvDate.text = sdf.format(Date())
     }
 
     private fun loadNotes() {

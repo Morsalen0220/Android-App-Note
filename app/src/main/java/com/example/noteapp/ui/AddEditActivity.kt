@@ -1,7 +1,7 @@
 package com.example.noteapp.ui
 
 import android.os.Bundle
-import android.widget.Button
+import android.view.View
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
@@ -19,7 +19,7 @@ class AddEditActivity : AppCompatActivity() {
 
     private lateinit var etTitle: EditText
     private lateinit var etContent: EditText
-    private lateinit var btnSave: Button
+    private lateinit var btnSave: View
     private lateinit var btnBack: ImageButton
 
     companion object {
@@ -49,17 +49,23 @@ class AddEditActivity : AppCompatActivity() {
 
         btnSave.setOnClickListener { saveNote() }
 
-        val emotionButtons = mapOf(
-            R.id.btnEmotionNeutral to Note.EMOTION_NEUTRAL,
-            R.id.btnEmotionHappy to Note.EMOTION_HAPPY,
-            R.id.btnEmotionSad to Note.EMOTION_SAD,
-            R.id.btnEmotionAngry to Note.EMOTION_ANGRY,
-            R.id.btnEmotionAnxious to Note.EMOTION_ANXIOUS
+        val emotionButtons = listOf(
+            R.id.btnEmotionNeutral,
+            R.id.btnEmotionHappy,
+            R.id.btnEmotionSad,
+            R.id.btnEmotionAngry,
+            R.id.btnEmotionAnxious
         )
 
-        emotionButtons.forEach { (id, emotion) ->
-            findViewById<TextView>(id).setOnClickListener {
-                selectedEmotion = emotion
+        emotionButtons.forEach { id ->
+            findViewById<TextView>(id).setOnClickListener { view ->
+                selectedEmotion = when (id) {
+                    R.id.btnEmotionHappy -> Note.EMOTION_HAPPY
+                    R.id.btnEmotionSad -> Note.EMOTION_SAD
+                    R.id.btnEmotionAngry -> Note.EMOTION_ANGRY
+                    R.id.btnEmotionAnxious -> Note.EMOTION_ANXIOUS
+                    else -> Note.EMOTION_NEUTRAL
+                }
                 updateEmotionSelection()
             }
         }
@@ -67,7 +73,17 @@ class AddEditActivity : AppCompatActivity() {
     }
 
     private fun updateEmotionSelection() {
-        // Implementation for visual feedback (e.g., highlighting selected emoji)
+        val emotionButtons = mapOf(
+            Note.EMOTION_NEUTRAL to R.id.btnEmotionNeutral,
+            Note.EMOTION_HAPPY to R.id.btnEmotionHappy,
+            Note.EMOTION_SAD to R.id.btnEmotionSad,
+            Note.EMOTION_ANGRY to R.id.btnEmotionAngry,
+            Note.EMOTION_ANXIOUS to R.id.btnEmotionAnxious
+        )
+
+        emotionButtons.forEach { (emotion, id) ->
+            findViewById<TextView>(id).isSelected = (emotion == selectedEmotion)
+        }
     }
 
     private fun loadNote() {

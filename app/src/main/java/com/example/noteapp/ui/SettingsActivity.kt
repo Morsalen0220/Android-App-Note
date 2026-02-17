@@ -1,12 +1,10 @@
 package com.example.noteapp.ui
 
-
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -28,10 +26,10 @@ class SettingsActivity : AppCompatActivity() {
 
     private lateinit var tvAccountStatus: TextView
     private lateinit var tvSyncStatus: TextView
-    private lateinit var btnSignIn: Button
-    private lateinit var btnBackup: Button
-    private lateinit var btnRestore: Button
-    private lateinit var btnSignOut: Button
+    private lateinit var btnSignIn: View
+    private lateinit var btnBackup: View
+    private lateinit var btnRestore: View
+    private lateinit var btnSignOut: View
 
     private val signInLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -91,7 +89,6 @@ class SettingsActivity : AppCompatActivity() {
             signOut()
         }
 
-        // Social Media Buttons (Using View to avoid ClassCastException)
         findViewById<View>(R.id.btnFacebook).setOnClickListener {
             openUrl("https://www.facebook.com/Morsalen0230")
         }
@@ -116,12 +113,11 @@ class SettingsActivity : AppCompatActivity() {
         val account = authManager.getLastSignedInAccount()
 
         if (isSignedIn && account != null) {
-            tvAccountStatus.text = "Signed in as:${account.email}"
+            tvAccountStatus.text = "Signed in as: ${account.email}"
             btnSignIn.visibility = View.GONE
             btnBackup.isEnabled = true
             btnRestore.isEnabled = true
             btnSignOut.visibility = View.VISIBLE
-            btnSignOut.isEnabled = true
         } else {
             tvAccountStatus.text = "Not signed in"
             btnSignIn.visibility = View.VISIBLE
@@ -152,21 +148,12 @@ class SettingsActivity : AppCompatActivity() {
             backupManager.createBackup()
                 .onSuccess {
                     tvSyncStatus.text = "Backup completed successfully"
-                    Toast.makeText(
-                        this@SettingsActivity,
-                        "Backup completed",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    Toast.makeText(this@SettingsActivity, "Backup completed", Toast.LENGTH_SHORT).show()
                 }
                 .onFailure { e ->
                     tvSyncStatus.text = "Backup failed: ${e.message}"
-                    Toast.makeText(
-                        this@SettingsActivity,
-                        "Backup failed: ${e.message}",
-                        Toast.LENGTH_LONG
-                    ).show()
+                    Toast.makeText(this@SettingsActivity, "Backup failed", Toast.LENGTH_LONG).show()
                 }
-
             btnBackup.isEnabled = true
         }
     }
@@ -180,21 +167,12 @@ class SettingsActivity : AppCompatActivity() {
             restoreManager.restoreBackup()
                 .onSuccess { count ->
                     tvSyncStatus.text = "Restored $count notes successfully"
-                    Toast.makeText(
-                        this@SettingsActivity,
-                        "Restored $count notes",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    Toast.makeText(this@SettingsActivity, "Restored $count notes", Toast.LENGTH_SHORT).show()
                 }
                 .onFailure { e ->
                     tvSyncStatus.text = "Restore failed: ${e.message}"
-                    Toast.makeText(
-                        this@SettingsActivity,
-                        "Restore failed: ${e.message}",
-                        Toast.LENGTH_LONG
-                    ).show()
+                    Toast.makeText(this@SettingsActivity, "Restore failed", Toast.LENGTH_LONG).show()
                 }
-
             btnRestore.isEnabled = true
         }
     }
